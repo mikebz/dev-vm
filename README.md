@@ -67,9 +67,9 @@ ZONE="us-west1-a" ./2_step.sh
 
 ---
 
-## Automated Code Review
+## CI and Automated Code Review
 
-Pull requests targeting `main` are reviewed automatically by the [`.github/workflows/claude-review.yml`](.github/workflows/claude-review.yml) GitHub Actions workflow:
-* Runs on non-draft pull requests from branches in this repository (skipping forks and bot PRs) using `anthropics/claude-code-action` pointed at Meta's `muse-ember-1.1` model (`https://api.meta.ai`).
-* Requires a `MUSE_API_KEY` repository secret under **Settings → Secrets and variables → Actions**; if the secret is missing, the review job fails.
+Pull requests targeting `main` and pushes to `main` are checked by the [`.github/workflows/ci.yml`](.github/workflows/ci.yml) GitHub Actions workflow in two sequential stages:
+* **Static Checks**: Runs `bash -n` syntax checks, verifies executable permissions and `#!/bin/bash` shebangs, and lints all `*.sh` scripts with `shellcheck`.
+* **Code Review**: Runs after **Static Checks** passes on non-draft pull requests from branches in this repository with non-markdown changes (skipping markdown-only, fork, and bot PRs) using `anthropics/claude-code-action` pointed at Meta's `muse-ember-1.1` model (`https://api.meta.ai`). Requires a `MUSE_API_KEY` repository secret under **Settings → Secrets and variables → Actions**; if the secret is missing, the review job fails.
 
